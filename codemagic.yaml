@@ -10,7 +10,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.samuelwebster.daymark
       vars:
-        XCODE_PROJECT: "Daymark/Daymark.xcodeproj"
+        XCODE_PROJECT: "Daymark.xcodeproj"
         XCODE_SCHEME: "Daymark"
     scripts:
       - name: Set up signing
