@@ -403,7 +403,7 @@ struct ContentView: View {
         let center = UNUserNotificationCenter.current()
         if await center.notificationSettings().authorizationStatus == .denied {
             if openSettingsIfDenied, let url = URL(string: UIApplication.openNotificationSettingsURLString) {
-                UIApplication.shared.open(url)
+                _ = await UIApplication.shared.open(url)
             }
             return
         }
