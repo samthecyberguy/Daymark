@@ -15,6 +15,11 @@ workflows:
     scripts:
       - name: Set up signing
         script: xcode-project use-profiles
+      - name: Set Apple build number
+        script: |
+          set -eu
+          plutil -replace CFBundleVersion -string "$PROJECT_BUILD_NUMBER" Daymark/Info.plist
+          echo "Daymark build $PROJECT_BUILD_NUMBER"
       - name: Build and archive
         script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
     artifacts:
@@ -23,7 +28,6 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Upload to App Store Connect for internal testing. Submit for review manually.
+        submit_to_testflight: false
         submit_to_app_store: false
-
-
